@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<h1>Welcome to Election Results</h1>
+
+<h2>Select a Polling Unit</h2>
+<ul>
+  {% for unit in units %}
+    <li>
+      <a href="{{ url_for('polling_unit', unit_id=unit.uniqueid) }}">
+        {{ unit.polling_unit_name }} (ID: {{ unit.uniqueid }})
+      </a>
+    </li>
+  {% empty %}
+    <li>No polling units available.</li>
+  {% endfor %}
+</ul>
+
+<hr>
+
+<p><a href="{{ url_for('store_results') }}">Store New Result</a></p>
+{% endblock %}

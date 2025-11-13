@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Store New Polling Unit Results</h2>
+
+<form method="post">
+    <label for="polling_unit_id">Polling Unit Unique ID:</label>
+    <input type="text" id="polling_unit_id" name="polling_unit_id" required><br><br>
+
+    <h3>Enter Scores for Each Party:</h3>
+    <label>PDP:</label> <input type="number" name="PDP" value="0"><br>
+    <label>DPP:</label> <input type="number" name="DPP" value="0"><br>
+    <label>ACN:</label> <input type="number" name="ACN" value="0"><br>
+    <label>PPA:</label> <input type="number" name="PPA" value="0"><br>
+    <label>CDC:</label> <input type="number" name="CDC" value="0"><br>
+    <label>JP:</label>  <input type="number" name="JP" value="0"><br><br>
+
+    <button type="submit">Store Results</button>
+</form>
+
+{% if message %}
+    <p style="color: green;">{{ message }}</p>
+{% endif %}
+{% endblock %}
