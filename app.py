@@ -3,7 +3,7 @@ import data_processor as dp
 import os
 
 app = Flask(__name__)
-# set a secret key for flash messages
+# Set a secret key for flash messages
 app.config['SECRET_KEY'] = os.environ.get('FLASK_SECRET_KEY', 'a_very_secure_default_key_12345')
 
 # Pre-load static options for forms
@@ -11,7 +11,7 @@ ALL_LGAS = dp.get_lga_options()
 ALL_PARTIES = dp.ALL_PARTIES
 
 
-# main routes
+# Main Routes
 @app.route('/')
 def index():
     return render_template('index.html')
@@ -55,13 +55,18 @@ def question_3():
         ward_id = request.form.get('ward_id')
         pu_name = request.form.get('pu_name')
 
+        # --- THIS IS THE FIX (Part 1) ---
+        # We get the user's IP address from the request
+        user_ip = request.remote_addr
+
         # Collect all party scores from the form
         scores = {party: request.form.get(f'score_{party}') for party in ALL_PARTIES}
 
         if not lga_id or not ward_id or not pu_name:
             flash('LGA, Ward, and Polling Unit Name are required.', 'error')
         else:
-            if dp.store_new_pu_result(lga_id, ward_id, pu_name, scores):
+            # Pass the user_ip to the data processor
+            if dp.store_new_pu_result(lga_id, ward_id, pu_name, scores, user_ip):
                 flash(f"New Polling Unit '{pu_name}' stored successfully!", 'success')
                 return redirect(url_for('question_3'))
             else:
@@ -70,7 +75,7 @@ def question_3():
     return render_template('question_3.html', lgas=ALL_LGAS, parties=ALL_PARTIES)
 
 
-# API Routes (for JavaScript)
+# --- API Routes (for JavaScript) ---
 @app.route('/api/polling_units/<int:lga_id>')
 def api_get_polling_units(lga_id):
     """API endpoint for Q1 chained select."""
@@ -85,6 +90,5 @@ def api_get_wards(lga_id):
     return jsonify(wards)
 
 
-# main method
 if __name__ == '__main__':
     app.run(debug=True)
