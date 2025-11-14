@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Q1: PU Results{% endblock %}
+
+{% block content %}
+    <h2>Question 1: Individual Polling Unit Result</h2>
+    <p>Select a Local Government Area (LGA) and then a Polling Unit (PU) to view its results. This page is filtered to Delta State (ID 25).</p>
+
+    <form action="{{ url_for('question_1') }}" method="GET">
+        <div class="form-group">
+            <label for="q1_lga_select">1. Select LGA (in Delta State):</label>
+            <select name="lga_id" id="q1_lga_select" required>
+                <option value="">-- Select LGA --</option>
+                {% for lga in lgas %}
+                    <option value="{{ lga.lga_id }}">{{ lga.lga_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="q1_pu_select">2. Select Polling Unit:</label>
+            <select name="pu_id" id="q1_pu_select" disabled required>
+                <option value="">-- First, select an LGA --</option>
+            </select>
+        </div>
+        <button type="submit">View Results</button>
+    </form>
+
+    {% if results %}
+        <hr style="margin: 2rem 0;">
+        <h3>Results for: {{ pu_name }}</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Party</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    <td>{{ row.party_abbreviation }}</td>
+                    <td>{{ row.party_score | int }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif request.args.get('pu_id') %}
+        <p style="margin-top: 1rem; font-weight: bold;">No results found for this Polling Unit.</p>
+    {% endif %}
+{% endblock %}

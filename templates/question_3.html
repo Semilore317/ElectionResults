@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Q3: Store New Result{% endblock %}
+
+{% block content %}
+    <h2>Question 3: Store New Polling Unit Result</h2>
+    <p>Use this form to create a new Polling Unit and store its results. This will be added to the Delta State (ID 25) records.</p>
+
+    <form action="{{ url_for('question_3') }}" method="POST">
+        <h3>Polling Unit Details</h3>
+        
+        <div class="form-group">
+            <label for="q3_lga_select">1. Select LGA (in Delta State):</label>
+            <select name="lga_id" id="q3_lga_select" required>
+                <option value="">-- Select LGA --</option>
+                {% for lga in lgas %}
+                    <option value="{{ lga.lga_id }}">{{ lga.lga_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="q3_ward_select">2. Select Ward:</label>
+            <select name="ward_id" id="q3_ward_select" disabled required>
+                <option value="">-- First, select an LGA --</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="pu_name">3. New Polling Unit Name:</label>
+            <input type="text" name="pu_name" id="pu_name" placeholder="e.g., Town Hall, Unit 2" required>
+        </div>
+        
+        <hr style="margin: 1rem 0;">
+        <h3>Party Scores</h3>
+        <p>Enter the scores for all 9 parties. Leave blank or enter 0 if no votes.</p>
+        
+        <div class="score-grid">
+            {% for party in parties %}
+            <div class="form-group">
+                <label for="score_{{ party }}">{{ party }}</label>
+                <input type="number" name="score_{{ party }}" id="score_{{ party }}" placeholder="0" min="0">
+            </div>
+            {% endfor %}
+        </div>
+        
+        <button type="submit">Store New Result</button>
+    </form>
+{% endblock %}

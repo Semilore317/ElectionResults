@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Q2: Summed LGA Results{% endblock %}
+
+{% block content %}
+    <h2>Question 2: Summed LGA Results</h2>
+    <p>Select any Local Government Area (LGA) to view the summed total of all its Polling Units. The form will update automatically on selection.</p>
+
+    <form action="{{ url_for('question_2') }}" method="GET">
+        <div class="form-group">
+            <label for="q2_lga_select">Select LGA:</label>
+            <select name="lga_id" id="q2_lga_select" required>
+                <option value="">-- Select LGA --</option>
+                {% for lga in lgas %}
+                    <option value="{{ lga.lga_id }}" {% if lga.lga_id == (selected_lga_id | int) %}selected{% endif %}>
+                        {{ lga.lga_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        </form>
+
+    {% if results %}
+        <hr style="margin: 2rem 0;">
+        <h3>Total Results for: {{ lga_name }}</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Party</th>
+                    <th>Total Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in results %}
+                <tr>
+                    <td>{{ row.party_abbreviation }}</td>
+                    <td>{{ row.total_score | int }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% elif request.args.get('lga_id') %}
+        <p style="margin-top: 1rem; font-weight: bold;">No results found for this LGA.</p>
+    {% endif %}
+{% endblock %}

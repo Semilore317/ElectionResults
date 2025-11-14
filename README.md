@@ -1,2 +1,0 @@
-# ElectionResults
-# ElectionResults

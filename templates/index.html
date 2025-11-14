@@ -1,23 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Home{% endblock %}
+{% block title %}Home - Bincom Test{% endblock %}
 
 {% block content %}
-<h1>Welcome to Election Results</h1>
-
-<h2>Select a Polling Unit</h2>
-<ul>
-  {% for unit in units %}
-    <li>
-      <a href="{{ url_for('polling_unit', unit_id=unit.uniqueid) }}">
-        {{ unit.polling_unit_name }} (ID: {{ unit.uniqueid }})
-      </a>
-    </li>
-  {% empty %}
-    <li>No polling units available.</li>
-  {% endfor %}
-</ul>
-
-<hr>
-
-<p><a href="{{ url_for('store_results') }}">Store New Result</a></p>
+    <h1>Welcome to the Election Data Portal</h1>
+    <p>This application demonstrates solutions to the Bincom programming test using Flask and MySQL.</p>
+    
+    <h2>Project Components:</h2>
+    <ul>
+        <li><b>Question 1:</b> View results for an individual Polling Unit in Delta State.</li>
+        <li><b>Question 2:</b> View the summed total of all Polling Units for any LGA.</li>
+        <li><b>Question 3:</b> A form to store new results for a new Polling Unit.</li>
+    </ul>
 {% endblock %}

@@ -311,7 +311,7 @@ CREATE TABLE IF NOT EXISTS `announced_pu_results` (
   `date_entered` datetime NOT NULL,
   `user_ip_address` varchar(50) NOT NULL,
   PRIMARY KEY (`result_id`)
-) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=261 ;222
+) ENGINE=InnoDB  DEFAULT CHARSET=latin1 AUTO_INCREMENT=261 ;
 
 --
 -- Dumping data for table `announced_pu_results`
