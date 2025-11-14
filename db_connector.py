@@ -3,6 +3,7 @@ import pandas as pd
 import os
 
 # db config
+# exposed credentials since this is a basic app
 DB_HOST = os.environ.get('DB_HOST', '127.0.0.1')
 DB_USER = os.environ.get('DB_USER', 'root')
 DB_PASS = os.environ.get('DB_PASS', 'admin')
